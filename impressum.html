@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<!--
+  EINSTELLEN:
+  1. [ECKIGE KLAMMERN] durch echte Angaben ersetzen.
+  2. Als "impressum.html" ins jeweilige Demo-Verzeichnis legen.
+  3. Footer-Link <a href="#">Impressum</a> -> <a href="impressum.html">Impressum</a>
+  Hinweis: Vorlage nach Mindestanforderung Art. 3 Abs. 1 lit. s UWG,
+  keine Rechtsberatung.
+
+  STYLING: an studio-barbiere-multipage/styles.css angeglichen
+  (Kohle/Leder/Creme/Kupfer, Hepta Slab selbst gehostet).
+-->
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Impressum – Studio Barbiere</title>
+<style>
+  /* Hepta Slab – selbst gehostet aus fonts/ (identisch zu styles.css) */
+  @font-face {
+    font-family: "Hepta Slab";
+    src: url("fonts/hepta-slab-latin-700-normal.woff2") format("woff2");
+    font-weight: 700; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: "Hepta Slab";
+    src: url("fonts/hepta-slab-latin-900-normal.woff2") format("woff2");
+    font-weight: 900; font-style: normal; font-display: swap;
+  }
+
+  :root {
+    /* Tokens aus styles.css übernommen */
+    --bg:          #171310;   /* Kohle */
+    --surface:     #251C15;   /* Leder */
+    --text:        #F2EFE9;   /* Creme */
+    --text-soft:   rgba(242, 239, 233, 0.72);
+    --line:        rgba(242, 239, 233, 0.14);
+    --accent:      #C17A52;   /* Kupfer */
+    --container: 720px;
+    --font-display: "Hepta Slab", "Rockwell", "Roboto Slab", Georgia, serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  main {
+    max-width: var(--container);
+    margin: 48px auto 96px;
+    background: var(--surface);
+    padding: 56px 64px;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    box-shadow: inset 0 1px 0 rgba(242, 239, 233, 0.05);
+  }
+  .back-link {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--text-soft);
+    text-decoration: none;
+    margin-bottom: 40px;
+    transition: color 0.2s ease;
+  }
+  .back-link:hover { color: var(--accent); }
+  header.doc-head {
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 16px;
+    margin-bottom: 8px;
+  }
+  h1 {
+    font-family: var(--font-display);
+    font-size: 1.9rem;
+    font-weight: 900;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+  }
+  .meta {
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    color: var(--text-soft);
+    margin-top: 8px;
+  }
+  .meta span { color: var(--text); font-weight: 600; }
+  ol.articles {
+    list-style: none;
+    counter-reset: art;
+    margin-top: 36px;
+  }
+  ol.articles > li {
+    counter-increment: art;
+    margin-bottom: 28px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  ol.articles > li:first-child { border-top: none; padding-top: 0; }
+  ol.articles > li::before {
+    content: "Art. " counter(art) " — ";
+    font-weight: 700;
+    color: var(--accent);
+  }
+  ol.articles h2 {
+    display: inline;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  ol.articles p, ol.articles dl {
+    margin-top: 10px;
+    font-size: 0.95rem;
+    line-height: 1.75;
+    color: var(--text-soft);
+  }
+  dl { display: grid; grid-template-columns: 140px 1fr; gap: 4px 12px; }
+  dt { font-family: var(--font-sans); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--text-soft); align-self: start; padding-top: 3px; }
+  dd { font-size: 0.95rem; color: var(--text); }
+  .placeholder {
+    background: rgba(193, 122, 82, 0.16);
+    box-shadow: inset 2px 0 0 var(--accent);
+    padding: 2px 8px;
+    font-style: italic;
+  }
+  footer.doc-foot {
+    margin-top: 40px;
+    padding-top: 16px;
+    border-top: 2px solid var(--accent);
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    color: var(--text-soft);
+  }
+  @media (max-width: 640px) {
+    main { padding: 32px 22px; }
+    dl { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <a class="back-link" href="index.html">&larr; Zurück zur Startseite</a>
+
+  <header class="doc-head">
+    <h1>Impressum</h1>
+    <p class="meta">Angaben gemäss Art. 3 Abs. 1 lit. s UWG (Bundesgesetz
+      gegen den unlauteren Wettbewerb) &nbsp;·&nbsp; Stand: Juli 2026</p>
+  </header>
+
+  <ol class="articles">
+
+    <li>
+      <h2>Betreiber der Website</h2>
+      <dl>
+        <dt>Name</dt><dd>Nivaan Sekhri</dd>
+        <dt>Adresse</dt><dd>Feldpark 2</dd>
+        <dt>Ort</dt><dd>6300 Zug, Schweiz</dd>
+      </dl>
+    </li>
+
+    <li>
+      <h2>Kontakt</h2>
+      <dl>
+        <dt>E-Mail</dt><dd>sekh.niva.2023@ksz.edu-zg.ch</dd>
+      </dl>
+    </li>
+
+    <li>
+      <h2>Rechtsform und Tätigkeit</h2>
+      <p>
+        Die vorliegende Website wird von der unter Art. 1 genannten
+        natürlichen Person als Einzelperson im Nebenerwerb betrieben.
+        Es besteht kein Handelsregistereintrag und keine
+        Mehrwertsteuerpflicht, da die massgeblichen gesetzlichen
+        Schwellenwerte (Jahresumsatz CHF 100'000) nicht erreicht
+        werden. Angeboten werden Dienstleistungen im Bereich
+        Webdesign unter der Bezeichnung "Website developing & design".
+      </p>
+    </li>
+
+    <li>
+      <h2>Haftungsausschluss für Inhalte</h2>
+      <p>
+        Der Betreiber übernimmt keine Gewähr für die Richtigkeit,
+        Vollständigkeit und Aktualität der auf dieser Website
+        bereitgestellten Inhalte. Haftungsansprüche gegen den
+        Betreiber wegen Schäden materieller oder immaterieller Art,
+        welche aus dem Zugriff auf oder der Nutzung bzw.
+        Nichtnutzung der veröffentlichten Informationen, aus Missbrauch
+        der Verbindung oder aus technischen Störungen entstanden
+        sind, werden ausgeschlossen, sofern seitens des Betreibers
+        kein nachweislich vorsätzliches oder grobfahrlässiges
+        Verschulden vorliegt.
+      </p>
+    </li>
+
+    <li>
+      <h2>Haftungsausschluss für externe Links</h2>
+      <p>
+        Verweise und Links auf Websites Dritter liegen ausserhalb des
+        Verantwortungsbereichs des Betreibers. Es wird jegliche
+        Verantwortung für solche Websites abgelehnt. Der Zugriff und
+        die Nutzung solcher Websites erfolgen auf eigene Gefahr des
+        jeweiligen Nutzers.
+      </p>
+    </li>
+
+    <li>
+      <h2>Urheberrechte</h2>
+      <p>
+        Die Urheber- und alle sonstigen Rechte an Inhalten, Bildern,
+        Fotos und sonstigen Dateien auf dieser Website gehören
+        ausschliesslich dem Betreiber dieser Website oder den
+        speziell genannten Rechtsinhabern. Für die Reproduktion
+        jeglicher Elemente ist die schriftliche Zustimmung des
+        Urheberrechtsträgers im Voraus einzuholen.
+      </p>
+    </li>
+
+  </ol>
+
+  <footer class="doc-foot">
+    Dieses Dokument stellt eine Mustervorlage dar und ersetzt keine
+    individuelle Rechtsberatung. Für verbindliche Auskünfte wird die
+    Konsultation einer fachkundigen Person empfohlen.
+  </footer>
+</main>
+</body>
+</html>

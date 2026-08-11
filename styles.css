@@ -1,0 +1,829 @@
+/* ==============================================================
+   STUDIO BARBIERE · Stylesheet (Multi-Page, 4 Seiten)
+   Design-Richtung «Werkstatt nach Feierabend»: dunkel, erdig,
+   ein einziger Kupfer-Akzent. Mobile-First, keine Abhängigkeiten.
+   --------------------------------------------------------------
+   Inhalt:
+   1. Schriften (@font-face, selbst gehostet)
+   2. Variablen & Reset
+   2b. Materialität: Filmkorn-Overlay & Tiefenebenen
+   3. Basis-Typografie
+   4. Wiederverwendbare Elemente (Buttons, Links, Labels, Fotos)
+   5. Header & Navigation
+   6. Hero (Startseite) & Seiten-Intro (Unterseiten)
+   7. Über uns / Vorstellung
+   8. Preistafel & CTA-Band
+   9. Team
+   10. Kontakt & Formular
+   11. Footer
+   12. Breakpoints: 640px (Tablet) / 960px (Desktop)
+   ============================================================== */
+
+/* --------------------------------------------------------------
+   1. Schriften · Hepta Slab, selbst gehostet (SIL Open Font
+   License, siehe fonts/OFL.txt). Stammt aus der Google-Fonts-
+   Bibliothek, liegt aber lokal: keine Google-Requests, DSGVO-
+   sicher, Demo läuft offline.
+   -------------------------------------------------------------- */
+@font-face {
+  font-family: "Hepta Slab";
+  src: url("fonts/hepta-slab-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Hepta Slab";
+  src: url("fonts/hepta-slab-latin-900-normal.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --------------------------------------------------------------
+   2. Variablen & Reset
+   -------------------------------------------------------------- */
+:root {
+  /* Farbpalette – dunkel/erdig, ein Akzent (Kontraste im Kommentar) */
+  --bg:          #171310;                    /* Kohle · Basis */
+  --surface:     #251C15;                    /* Leder · Wechselsektionen, Footer */
+  --surface-2:   #2B211A;                    /* Rauch · Inputs, Meldungen */
+  --text:        #F2EFE9;                    /* Creme · ca. 15:1 auf Kohle */
+  --text-soft:   rgba(242, 239, 233, 0.78);  /* Fliesstext · ca. 9:1 (WCAG AA) */
+  --line:        rgba(242, 239, 233, 0.14);  /* feine Linien */
+  --accent:      #C17A52;                    /* Kupfer · ca. 5.2:1 auf Kohle (AA) */
+  --accent-dark: #A96341;                    /* Kupfer-Hover */
+
+  /* Typografie: kräftige Plakat-Slab für Headlines (Barbier-
+     Beschilderung), neutrale System-Sans für Fliesstext */
+  --font-display: "Hepta Slab", "Rockwell", "Roboto Slab", Georgia, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+
+  /* Layout */
+  --container: 1160px;
+  --header-h: 72px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  /* Alle Transitions und Animationen (inkl. Hero-Stagger) aus */
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+  }
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* --------------------------------------------------------------
+   2b. Materialität · feines Filmkorn über der ganzen Seite
+   (SVG-Turbulenz als Data-URI, keine externe Ressource).
+   Nimmt den Flächen die digitale Glätte und vereinheitlicht
+   nebenbei die Stock-Bilder. Statisch, 4% Deckkraft – Kontraste
+   bleiben davon unberührt.
+   -------------------------------------------------------------- */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+/* --------------------------------------------------------------
+   3. Basis-Typografie
+   -------------------------------------------------------------- */
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-size: clamp(1.9rem, 5vw, 3rem);
+  margin-bottom: 1.5rem;
+}
+
+h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+}
+
+p + p { margin-top: 1rem; }
+
+a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+/* Kupfer-Satzpunkt (Wortmarke, Hero-Headline) */
+.accent-dot { color: var(--accent); }
+
+/* --------------------------------------------------------------
+   4. Wiederverwendbare Elemente
+   -------------------------------------------------------------- */
+
+/* Primär-Button: Kupfer mit dunklem Text
+   (Kohle auf Kupfer ca. 5.2:1 – besser lesbar als helle Schrift) */
+.btn {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--bg);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 1rem 2rem;
+  border: none;
+  border-radius: 2px;
+  cursor: pointer;
+  /* Letterpress-Kante: der Button liegt physisch AUF der Fläche */
+  box-shadow: 0 3px 0 #8A5335;
+  transition: background 0.2s ease, transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.btn:hover { background: var(--accent-dark); }
+
+/* Beim Drücken senkt sich der Button auf die Fläche ab */
+.btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #8A5335;
+}
+
+.btn-small { padding: 0.55rem 1.2rem; }
+
+/* Textlink mit Pfeil */
+.link-arrow {
+  display: inline-block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--accent);
+  padding-bottom: 2px;
+  transition: color 0.2s ease;
+}
+
+.link-arrow::after {
+  content: "\2192"; /* Pfeil nach rechts */
+  display: inline-block;
+  margin-left: 0.4em;
+  color: var(--accent);
+  transition: transform 0.2s ease;
+}
+
+.link-arrow:hover { color: var(--accent); }
+
+/* Pfeil rückt beim Überfahren nach rechts */
+.link-arrow:hover::after { transform: translateX(4px); }
+
+/* Sektions-Label mit Akzentlinie davor */
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+  margin-bottom: 1.25rem;
+}
+
+.label-line {
+  display: inline-block;
+  width: 48px;
+  height: 2px;
+  background: var(--accent);
+}
+
+/* Kicker (kleine Zeile über der Headline) */
+.kicker {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.5rem;
+}
+
+/* Sektions-Grundlayout: Kohle als Basis, Leder als Wechselfläche.
+   Innenabstände bewusst ungleich (oben knapper als unten, Leder-
+   Flächen etwas grosszügiger) – der Rhythmus soll gesetzt wirken,
+   nicht generiert. */
+.section { padding-block: 4.75rem 5.5rem; }
+
+.section-alt {
+  background: var(--surface);
+  padding-block: 5.25rem 6rem;
+  /* Lichtkante am oberen Rand: hebt die Leder-Fläche minimal
+     von der Kohle-Basis ab (Tiefenebene statt flacher Farbe) */
+  box-shadow: inset 0 1px 0 rgba(242, 239, 233, 0.05);
+}
+
+/* --------------------------------------------------------------
+   Foto-Container: warmer Duotone-Look mit roher, kontrastreicher
+   Abstimmung (dunkle Schatten, Spotlicht-Wirkung). Echte Bilder:
+   <img> in den .photo-Container legen, Filter greift automatisch.
+   -------------------------------------------------------------- */
+.photo {
+  position: relative;
+  overflow: hidden;
+  /* Bilder bewusst scharfkantig – Kontrast zu den 2px-Radien
+     der Buttons und Formularfelder */
+  border-radius: 0;
+  /* Duotone-Platzhalter: warme Verläufe statt echtem Bild */
+  background:
+    radial-gradient(circle at 25% 20%, rgba(242, 239, 233, 0.5), transparent 45%),
+    radial-gradient(circle at 80% 85%, rgba(23, 19, 16, 0.6), transparent 55%),
+    linear-gradient(135deg, #B08968 0%, #8A6248 45%, #3A2A1E 100%);
+  filter: sepia(0.25) contrast(1.2) brightness(0.85) saturate(0.85);
+}
+
+.photo img,
+.photo iframe {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Sanfter Zoom beim Überfahren (Reduced Motion deaktiviert ihn) */
+.photo img { transition: transform 0.5s ease; }
+.photo:hover img { transform: scale(1.03); }
+
+/* Vignette: verstärkt den Spotlicht-Charakter der Bilder und
+   verankert sie im dunklen Umfeld statt flach aufzuliegen */
+.photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 70px rgba(0, 0, 0, 0.38);
+}
+
+/* Das Werkzeug-Foto liegt leicht schräg – wie auf den Tisch
+   gelegt, nicht ins Raster gepresst (nur dieses eine Element) */
+.photo-tilt { transform: rotate(-1.2deg); }
+
+/* Beschriftung des Platzhalters (fällt beim echten Bild weg) */
+.photo-label {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 1rem;
+  text-align: center;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(242, 239, 233, 0.75);
+}
+
+/* Format-Varianten */
+.photo-hero     { aspect-ratio: 16 / 7;  min-height: 220px; }
+.photo-portrait { aspect-ratio: 4 / 5; }
+.photo-team     { aspect-ratio: 4 / 5;  margin-bottom: 1.25rem; }
+
+/* --------------------------------------------------------------
+   5. Header & Navigation (sticky, auf allen Seiten identisch)
+   -------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(23, 19, 16, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+  transition: box-shadow 0.25s ease;
+}
+
+/* Wird per JS gesetzt, sobald gescrollt wurde */
+.site-header.is-scrolled {
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-h);
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: 0.01em;
+}
+
+/* Mobile: Navigation als ausklappbares Panel unter dem Header */
+.site-nav {
+  display: none;
+  position: absolute;
+  top: var(--header-h);
+  left: 0;
+  right: 0;
+  flex-direction: column;
+  gap: 0.25rem;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  padding: 1rem 1.25rem 1.5rem;
+}
+
+.site-nav.is-open { display: flex; }
+
+.site-nav a {
+  font-size: 1rem;
+  padding: 0.6rem 0;
+}
+
+.site-nav a:hover { color: var(--accent); }
+
+/* Aktuelle Seite in der Navigation hervorheben */
+.site-nav a.is-active { color: var(--accent); }
+
+/* Telefonnummer im Header – Barbershop-Kundschaft ruft an */
+.nav-phone { color: var(--text-soft); }
+
+/* Termin-CTA im Header (Mobile: volle Breite im Klapp-Panel) */
+.site-nav .btn { color: var(--bg); margin-top: 0.75rem; text-align: center; }
+.site-nav .btn:hover { color: var(--bg); }
+
+/* Hamburger-Button */
+.nav-toggle {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: none;
+  border: none;
+  padding: 0.5rem;
+  cursor: pointer;
+}
+
+.nav-toggle-bar {
+  width: 24px;
+  height: 2px;
+  background: var(--text);
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+/* Hamburger wird zum Kupfer-X, wenn Menü offen */
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar { background: var(--accent); }
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:first-child {
+  transform: translateY(4px) rotate(45deg);
+}
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:last-child {
+  transform: translateY(-4px) rotate(-45deg);
+}
+
+/* --------------------------------------------------------------
+   6. Hero (Startseite) & Seiten-Intro (Unterseiten)
+   -------------------------------------------------------------- */
+.hero { padding-block: 4.5rem 5rem; }
+
+.hero-title {
+  font-weight: 900;
+  font-size: clamp(2.5rem, 9vw, 5.75rem);
+  line-height: 1.0;
+  margin-bottom: 2rem;
+}
+
+.hero-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin-bottom: 3.5rem;
+}
+
+.hero-sub {
+  max-width: 30rem;
+  font-size: 1.1rem;
+  color: var(--text-soft);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* Einziger orchestrierter Motion-Moment: Hero-Elemente steigen
+   beim Laden gestaffelt ein (Reduced Motion: sofort sichtbar) */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.hero .kicker,
+.hero-title,
+.hero-sub,
+.hero-actions {
+  animation: rise 0.6s ease both;
+}
+
+.hero-title   { animation-delay: 0.08s; }
+.hero-sub     { animation-delay: 0.16s; }
+.hero-actions { animation-delay: 0.24s; }
+
+/* Seiten-Intro der Unterseiten (kleiner als der Home-Hero) */
+.page-header { padding-block: 4.5rem 3.5rem; }
+
+.page-title {
+  font-size: clamp(2.1rem, 7vw, 4.25rem);
+  margin-bottom: 1.25rem;
+}
+
+.page-intro {
+  max-width: 34rem;
+  font-size: 1.1rem;
+  color: var(--text-soft);
+}
+
+/* --------------------------------------------------------------
+   7. Über uns / Vorstellung
+   -------------------------------------------------------------- */
+.about-grid {
+  display: grid;
+  gap: 3rem;
+}
+
+.about-text p { color: var(--text-soft); }
+
+.about-text .link-arrow { margin-top: 1.75rem; }
+
+/* --------------------------------------------------------------
+   8. Preistafel & CTA-Band
+   --------------------------------------------------------------
+   Signature-Element: klassisches Barbier-Preisschild.
+   Service und Preis auf einer Zeile, verbunden durch eine
+   gepunktete Leader-Linie – volle Tafel auf leistungen.html,
+   Auszug (3 Zeilen ohne Beschreibung) auf der Startseite.
+   -------------------------------------------------------------- */
+.price-list { border-bottom: 1px solid var(--line); }
+
+.price-row {
+  padding: 1.9rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.price-line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-size: clamp(1.2rem, 3vw, 1.5rem);
+  margin-bottom: 0;
+}
+
+.price-num {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+}
+
+.price-name { flex-shrink: 1; }
+
+/* Die gepunktete Leader-Linie zwischen Name und Preis */
+.price-leader {
+  flex: 1;
+  min-width: 2rem;
+  border-bottom: 2px dotted rgba(242, 239, 233, 0.25);
+  transition: border-color 0.2s ease;
+}
+
+.price-tag {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+/* Zeilen-Hover: Preis und Punktlinie werden Kupfer
+   (Preis ist Grossschrift, Kupfer auf Kohle 5.2:1 = AA) */
+.price-row:hover .price-tag { color: var(--accent); }
+.price-row:hover .price-leader { border-color: var(--accent); }
+
+.price-desc {
+  color: var(--text-soft);
+  max-width: 34rem;
+  margin-top: 0.6rem;
+}
+
+/* Link unter dem Preistafel-Auszug (Startseite) */
+.services-more { margin-top: 2.5rem; }
+
+/* CTA-Band: ruhige Kohle-Fläche zwischen Leder-Tafel und Footer */
+.cta-band {
+  background: var(--bg);
+  border-block: 1px solid var(--line);
+  padding-block: 4.5rem;
+}
+
+.cta-band-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.75rem;
+}
+
+.cta-band h2 { margin-bottom: 0; }
+
+/* --------------------------------------------------------------
+   9. Team
+   -------------------------------------------------------------- */
+.team-grid {
+  display: grid;
+  gap: 2.5rem;
+  margin-top: 2.5rem;
+}
+
+.team-role {
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------
+   10. Kontakt & Formular
+   -------------------------------------------------------------- */
+.contact-grid {
+  display: grid;
+  gap: 3.5rem;
+}
+
+.form-row {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.form-field { margin-bottom: 1.25rem; }
+
+.form-field label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+  margin-bottom: 0.4rem;
+}
+
+.form-field input,
+.form-field textarea {
+  width: 100%;
+  background: var(--surface-2);
+  border: 1px solid rgba(242, 239, 233, 0.28);
+  border-radius: 2px;
+  padding: 0.8rem 1rem;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: var(--text);
+  /* Eingesenkte Felder: liegen IN der Fläche, Buttons AUF ihr */
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.35);
+  transition: border-color 0.2s ease;
+}
+
+.form-field textarea { resize: vertical; }
+
+.form-field input:focus,
+.form-field textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+/* Erfolgsmeldung nach dem (Platzhalter-)Absenden */
+.form-success {
+  margin-top: 1.5rem;
+  padding: 1rem 1.25rem;
+  background: var(--surface-2);
+  border-left: 3px solid var(--accent);
+}
+
+/* Info-Spalte: Öffnungszeiten, Adresse, Karte */
+.contact-info h3 { margin-bottom: 0.75rem; }
+
+.contact-info h3 + address,
+.hours { margin-bottom: 2rem; }
+
+.hours div {
+  display: flex;
+  justify-content: space-between;
+  max-width: 20rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.hours dt { color: var(--text-soft); }
+
+address {
+  font-style: normal;
+  color: var(--text-soft);
+}
+
+address a { color: var(--text); }
+address a:hover { color: var(--accent); }
+
+/* Karten-Platzhalter – durch Google-Maps-iframe ersetzen */
+.map-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 10;
+  background: var(--surface-2);
+  border: 1px dashed rgba(242, 239, 233, 0.3);
+  border-radius: 2px;
+  color: var(--text-soft);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------
+   11. Footer (auf allen Seiten identisch) · Leder-Fläche
+   -------------------------------------------------------------- */
+.site-footer {
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  color: var(--text-soft);
+  padding-block: 3.5rem 0;
+  font-size: 0.95rem;
+}
+
+.footer-grid {
+  display: grid;
+  gap: 2rem;
+  padding-bottom: 3rem;
+}
+
+.brand-footer {
+  color: var(--text);
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+}
+
+.site-footer a { color: var(--text-soft); }
+.site-footer a:hover { color: var(--accent); }
+
+.footer-social {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.footer-social a {
+  color: var(--text);
+  transition: color 0.2s ease;
+}
+
+.footer-social a:hover { color: var(--accent); }
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  border-top: 1px solid var(--line);
+  padding-block: 1.5rem;
+  font-size: 0.85rem;
+}
+
+/* --------------------------------------------------------------
+   12. Breakpoints
+   -------------------------------------------------------------- */
+
+/* Tablet: ab 640px */
+@media (min-width: 640px) {
+  .container { padding-inline: 2rem; }
+
+  .team-grid { grid-template-columns: repeat(3, 1fr); }
+  .form-row  { grid-template-columns: 1fr 1fr; }
+
+  .hero-row {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .cta-band-inner {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+/* Desktop: ab 960px */
+@media (min-width: 960px) {
+  .section     { padding-block: 6.25rem 7.25rem; }
+  .section-alt { padding-block: 7rem 8rem; }
+  .hero        { padding-block: 6.5rem 7rem; }
+  .page-header { padding-block: 6rem 4.5rem; }
+
+  /* Bewusste Rasterbrüche: die Philosophie-/Teaser-Headline hängt
+     leicht in den linken Rand, das Bild daneben sitzt etwas tiefer
+     als die Spaltenmitte */
+  .about-text h2 { margin-left: -1.25rem; }
+  .about-grid .photo-portrait:not(.photo-tilt) { transform: translateY(1.5rem); }
+
+  /* Desktop-Navigation: horizontal statt Klapp-Panel */
+  .nav-toggle { display: none; }
+
+  .site-nav {
+    display: flex;
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    gap: 2.25rem;
+    background: none;
+    border: none;
+    padding: 0;
+  }
+
+  .site-nav a {
+    font-size: 0.9rem;
+    letter-spacing: 0.04em;
+    padding: 0;
+  }
+
+  .site-nav .btn { margin-top: 0; }
+
+  /* Nav-Links: Akzentlinie wächst beim Überfahren von links ein;
+     die aktive Seite trägt sie permanent */
+  .site-nav a:not(.btn):not(.nav-phone) { position: relative; }
+
+  .site-nav a:not(.btn):not(.nav-phone)::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -4px;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease;
+  }
+
+  .site-nav a:not(.btn):not(.nav-phone):hover::after,
+  .site-nav a.is-active::after {
+    transform: scaleX(1);
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  /* Team-Grid bewusst gestaffelt statt symmetrisch */
+  .team-card:nth-child(2) { margin-top: 2.5rem; }
+
+  .contact-grid {
+    grid-template-columns: 1.2fr 1fr;
+    gap: 5rem;
+  }
+}

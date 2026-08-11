@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<!--
+  EINSTELLEN:
+  1. [ECKIGE KLAMMERN] durch echte Angaben ersetzen.
+  2. Als "datenschutz.html" ins jeweilige Demo-Verzeichnis legen.
+  3. Footer-Link <a href="#">Datenschutz</a> -> <a href="datenschutz.html">Datenschutz</a>
+  4. Art. 4 aktiv pflegen: solange das Kontaktformular action="#" +
+     preventDefault() hat (aktueller Stand), stimmt der Text so.
+     Sobald ein echter Formular-Dienst (z.B. Formspree) angebunden
+     wird, MUSS Art. 4 angepasst werden (Anbieter, Zweck, Speicherort).
+  Rechtsgrundlage: revDSG. Vorlage, keine Rechtsberatung.
+
+  STYLING: an studio-barbiere-multipage/styles.css angeglichen
+  (Kohle/Leder/Creme/Kupfer, Hepta Slab selbst gehostet).
+-->
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Datenschutzerklärung – Studio Barbiere</title>
+<style>
+  /* Hepta Slab – selbst gehostet aus fonts/ (identisch zu styles.css) */
+  @font-face {
+    font-family: "Hepta Slab";
+    src: url("fonts/hepta-slab-latin-700-normal.woff2") format("woff2");
+    font-weight: 700; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: "Hepta Slab";
+    src: url("fonts/hepta-slab-latin-900-normal.woff2") format("woff2");
+    font-weight: 900; font-style: normal; font-display: swap;
+  }
+
+  :root {
+    /* Tokens aus styles.css übernommen */
+    --bg:          #171310;   /* Kohle */
+    --surface:     #251C15;   /* Leder */
+    --text:        #F2EFE9;   /* Creme */
+    --text-soft:   rgba(242, 239, 233, 0.72);
+    --line:        rgba(242, 239, 233, 0.14);
+    --accent:      #C17A52;   /* Kupfer */
+    --container: 720px;
+    --font-display: "Hepta Slab", "Rockwell", "Roboto Slab", Georgia, serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  main {
+    max-width: var(--container);
+    margin: 48px auto 96px;
+    background: var(--surface);
+    padding: 56px 64px;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    box-shadow: inset 0 1px 0 rgba(242, 239, 233, 0.05);
+  }
+  .back-link {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--text-soft);
+    text-decoration: none;
+    margin-bottom: 40px;
+    transition: color 0.2s ease;
+  }
+  .back-link:hover { color: var(--accent); }
+  header.doc-head { border-bottom: 2px solid var(--accent); padding-bottom: 16px; margin-bottom: 8px; }
+  h1 {
+    font-family: var(--font-display);
+    font-size: 1.9rem;
+    font-weight: 900;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+  }
+  .meta { font-family: var(--font-sans); font-size: 0.78rem; color: var(--text-soft); margin-top: 8px; }
+  .meta span { color: var(--text); font-weight: 600; }
+  ol.articles { list-style: none; counter-reset: art; margin-top: 36px; }
+  ol.articles > li {
+    counter-increment: art;
+    margin-bottom: 28px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  ol.articles > li:first-child { border-top: none; padding-top: 0; }
+  ol.articles > li::before { content: "Art. " counter(art) " — "; font-weight: 700; color: var(--accent); }
+  ol.articles h2 {
+    display: inline;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  ol.articles p { margin-top: 10px; font-size: 0.95rem; line-height: 1.75; color: var(--text-soft); }
+  ol.articles ol.sub {
+    list-style: none;
+    counter-reset: sub;
+    margin-top: 10px;
+  }
+  ol.articles ol.sub > li {
+    counter-increment: sub;
+    font-size: 0.95rem;
+    line-height: 1.75;
+    color: var(--text-soft);
+    margin-top: 8px;
+    padding-left: 26px;
+    position: relative;
+  }
+  ol.articles ol.sub > li::before {
+    content: counters(art, ".") "." counter(sub);
+    position: absolute;
+    left: 0;
+    font-weight: 600;
+    color: var(--accent);
+    font-size: 0.85rem;
+  }
+  ol.articles strong { color: var(--text); }
+  /* Redaktions-Platzhalter: Kupfer-Tönung statt hellem Peach */
+  .placeholder {
+    background: rgba(193, 122, 82, 0.16);
+    box-shadow: inset 2px 0 0 var(--accent);
+    padding: 2px 8px;
+    font-style: italic;
+  }
+  footer.doc-foot {
+    margin-top: 40px;
+    padding-top: 16px;
+    border-top: 2px solid var(--accent);
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    color: var(--text-soft);
+  }
+  @media (max-width: 640px) { main { padding: 32px 22px; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="back-link" href="index.html">&larr; Zurück zur Startseite</a>
+
+  <header class="doc-head">
+    <h1>Datenschutzerklärung</h1>
+    <p class="meta">Gemäss revidiertem Bundesgesetz über den
+      Datenschutz (revDSG), in Kraft seit 1. September 2023 &nbsp;·&nbsp;
+      Stand: Juli 2026</p>
+  </header>
+
+  <ol class="articles">
+
+    <li>
+      <h2>Verantwortliche Stelle</h2>
+      <p>
+        Verantwortlich für die Bearbeitung von Personendaten im
+        Zusammenhang mit dieser Website ist:
+        Nivaan Sekhri, Feldpark 2, 6300 Zug,
+        erreichbar unter sekh.niva.2023@ksz.edu-zg.ch.
+      </p>
+    </li>
+
+    <li>
+      <h2>Bearbeitete Daten beim Aufruf der Website (Hosting)</h2>
+      <p>
+        Diese Website wird gehostet über GitHub Pages (GitHub Inc.).
+        Beim Aufruf der Website werden durch den Hosting-Anbieter
+        automatisiert technische Daten erfasst und in Server-
+        Logdateien gespeichert, namentlich IP-Adresse, Datum und
+        Uhrzeit des Zugriffs, aufgerufene Seite sowie verwendeter
+        Browser. Diese Bearbeitung dient ausschliesslich der
+        technischen Bereitstellung und Absicherung des Angebots und
+        wird nicht mit weiteren Datenquellen zusammengeführt.
+      </p>
+    </li>
+
+    <li>
+      <h2>Kontaktformular</h2>
+      <ol class="sub">
+        <li>
+          Sofern das auf dieser Website eingebundene Kontaktformular
+          im Testmodus betrieben wird (technisch erkennbar an der
+          Unterdrückung des Sendevorgangs im Browser), werden dabei
+          <strong>keine</strong> Personendaten an einen Server
+          übermittelt, gespeichert oder anderweitig verarbeitet.
+        </li>
+        <li class="placeholder">
+          [Sobald ein produktiver Formular-Dienst angebunden ist,
+          diesen Punkt ersetzen durch: Bezeichnung des Anbieters,
+          Art der übermittelten Daten (Name, E-Mail-Adresse,
+          Nachrichtentext), Zweck der Bearbeitung (Beantwortung der
+          Anfrage), Aufbewahrungsdauer sowie Angabe, ob eine
+          Datenbearbeitung ausserhalb der Schweiz oder des EWR
+          erfolgt.]
+        </li>
+      </ol>
+    </li>
+
+    <li>
+      <h2>Eingebundene Dienste Dritter</h2>
+      <p class="placeholder">
+        [Sofern zutreffend: Reservierungs-Widget, Buchungssystem oder
+        Schriftarten-Dienst Dritter hier einzeln aufführen, jeweils
+        mit Bezeichnung des Anbieters, Zweck der Einbindung und Art
+        der übermittelten Daten.]
+      </p>
+      <p>
+        Sofern keine derartigen Dienste eingebunden sind, werden auf
+        dieser Website keine Analyse-, Tracking- oder Marketing-
+        Cookies eingesetzt. Die verwendete Schrift (Hepta Slab) wird
+        lokal von diesem Server ausgeliefert; es erfolgt kein Abruf
+        von Servern Dritter.
+      </p>
+    </li>
+
+    <li>
+      <h2>Rechte der betroffenen Person</h2>
+      <ol class="sub">
+        <li>Recht auf Auskunft über die bearbeiteten Personendaten</li>
+        <li>Recht auf Berichtigung unrichtiger Personendaten</li>
+        <li>Recht auf Löschung, soweit keine gesetzliche Aufbewahrungspflicht entgegensteht</li>
+        <li>Recht auf Einschränkung der Bearbeitung</li>
+      </ol>
+      <p>
+        Anfragen zur Ausübung dieser Rechte sind schriftlich an die in
+        Art. 1 genannte Adresse zu richten.
+      </p>
+    </li>
+
+    <li>
+      <h2>Änderung dieser Erklärung</h2>
+      <p>
+        Diese Datenschutzerklärung wird angepasst, sobald sich der
+        Funktionsumfang der Website ändert, insbesondere bei
+        Aktivierung eines produktiven Kontaktformulars oder der
+        Einbindung weiterer Dienste Dritter. Massgeblich ist stets
+        die zum Zeitpunkt des Zugriffs auf dieser Seite
+        veröffentlichte Fassung.
+      </p>
+    </li>
+
+  </ol>
+
+  <footer class="doc-foot">
+    Dieses Dokument stellt eine Mustervorlage dar und ersetzt keine
+    individuelle Rechtsberatung. Für verbindliche Auskünfte wird die
+    Konsultation einer fachkundigen Person empfohlen.
+  </footer>
+</main>
+</body>
+</html>

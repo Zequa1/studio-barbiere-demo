@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Studio Barbiere – Präzise Haarschnitte, Bartpflege und traditionelle Rasuren in Zürich. Handwerk, das man sieht.">
+  <title>Studio Barbiere — Handwerk, das man sieht</title>
+
+  <!-- Hepta Slab – Schrift aus der Google-Fonts-Bibliothek, hier
+       SELBST GEHOSTET (fonts/, SIL OFL): keine Google-Requests,
+       DSGVO-unkritisch, läuft offline. Alternativ per Google-Fonts-
+       CDN einbindbar – dann Datenschutzerklärung ergänzen
+       (IP-Übertragung an Google). -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       HEADER · gemeinsam auf allen 4 Seiten.
+       HINWEIS: Änderungen an Header/Footer müssen auf allen Seiten
+       nachgezogen werden (reines HTML, keine Includes). Auf
+       Infomaniak liesse sich das später per PHP-Include zentralisieren.
+       ============================================================ -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+
+      <a href="index.html" class="brand">Studio&nbsp;Barbiere<span class="accent-dot">.</span></a>
+
+      <button class="nav-toggle" id="nav-toggle"
+              aria-expanded="false" aria-controls="site-nav"
+              aria-label="Navigation öffnen">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Hauptnavigation">
+        <a href="index.html" class="is-active" aria-current="page">Start</a>
+        <a href="leistungen.html">Leistungen</a>
+        <a href="ueber-uns.html">Über uns</a>
+        <a href="kontakt.html">Kontakt</a>
+        <a href="tel:+41441234567" class="nav-phone">+41 44 123 45 67</a>
+        <a href="kontakt.html" class="btn btn-small">Termin anfragen</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============================================================
+         HERO · Plakat-Slab-Headline mit gestaffeltem Einstieg
+         ============================================================ -->
+    <section class="hero">
+      <div class="container">
+
+        <p class="kicker">Barbershop · Zürich</p>
+
+        <h1 class="hero-title">Handwerk,<br>das man sieht<span class="accent-dot">.</span></h1>
+
+        <div class="hero-row">
+          <p class="hero-sub">
+            Vier Stühle, Scherenschnitt und Nassrasur mit dem Messer.
+            Jeder Termin bekommt 45 Minuten – Doppelbuchungen gibt es
+            bei uns nicht. Seit 2012 an der Bahnhofstrasse 42.
+          </p>
+          <div class="hero-actions">
+            <a href="leistungen.html" class="btn">Leistungen ansehen</a>
+          </div>
+        </div>
+
+        <!-- Hero-Bild: leerer Salon nach Feierabend, warmes Spotlicht
+             (Duotone-Filter greift per CSS). Für Kundenprojekte durch
+             ein echtes Ladenfoto ersetzen.
+             Suche: unsplash.com/s/photos/barbershop-interior-dark -->
+        <figure class="photo photo-hero">
+          <img src="https://images.unsplash.com/photo-1536520002442-39764a41e987?auto=format&fit=crop&w=1600&q=80"
+               alt="Der leere Salon nach Feierabend: Stuhlreihe unter warmen Pendelleuchten">
+        </figure>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         KURZE VORSTELLUNG (Teaser zur Über-uns-Seite)
+         ============================================================ -->
+    <section class="section section-alt">
+      <div class="container">
+
+        <p class="section-label"><span class="label-line"></span>Über uns</p>
+
+        <div class="about-grid">
+          <div class="about-text">
+            <h2>Ein Ort für gutes Handwerk.</h2>
+            <p>
+              Studio Barbiere ist ein Betrieb mit vier Stühlen an der
+              Bahnhofstrasse 42. Luca hat das Handwerk in Neapel gelernt;
+              heute gibt er es an einen Barbier und einen Lernenden weiter.
+              Jeder Besuch beginnt mit einem Gespräch am Stuhl – und endet
+              erst, wenn der Schnitt sitzt.
+            </p>
+            <a href="ueber-uns.html" class="link-arrow">Mehr über uns</a>
+          </div>
+
+          <!-- Werkzeug-Detail auf dunklem Schiefer (Duotone-Filter per CSS).
+               Für Kundenprojekte: echtes Foto der eigenen Werkzeuge.
+               Suche: unsplash.com/s/photos/barber-tools-dark -->
+          <figure class="photo photo-portrait photo-tilt">
+            <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=800&h=1000&q=80"
+                 alt="Das Werkzeug des Hauses: Maschine, Schere, Kamm und Pomade auf dunklem Schiefer">
+          </figure>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PREISTAFEL-AUSZUG (3 Kern-Leistungen, volle Tafel auf
+         leistungen.html) · Zeilen mit gepunkteter Leader-Linie
+         wie auf einem klassischen Barbier-Preisschild
+         ============================================================ -->
+    <section class="section">
+      <div class="container">
+
+        <p class="section-label"><span class="label-line"></span>Leistungen</p>
+        <h2>Unsere Klassiker.</h2>
+
+        <div class="price-list">
+
+          <article class="price-row">
+            <h3 class="price-line">
+              <span class="price-num">01</span>
+              <span class="price-name">Klassischer Haarschnitt</span>
+              <span class="price-leader" aria-hidden="true"></span>
+              <span class="price-tag">CHF 58</span>
+            </h3>
+          </article>
+
+          <article class="price-row">
+            <h3 class="price-line">
+              <span class="price-num">02</span>
+              <span class="price-name">Bart &amp; Kontur</span>
+              <span class="price-leader" aria-hidden="true"></span>
+              <span class="price-tag">CHF 42</span>
+            </h3>
+          </article>
+
+          <article class="price-row">
+            <h3 class="price-line">
+              <span class="price-num">03</span>
+              <span class="price-name">Traditionelle Rasur</span>
+              <span class="price-leader" aria-hidden="true"></span>
+              <span class="price-tag">CHF 65</span>
+            </h3>
+          </article>
+
+        </div>
+
+        <p class="services-more">
+          <a href="leistungen.html" class="link-arrow">Alle Leistungen ansehen</a>
+        </p>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER · gemeinsam auf allen 4 Seiten
+       ============================================================ -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+
+      <div class="footer-brand">
+        <p class="brand brand-footer">Studio Barbiere</p>
+        <p>Handwerk, das man sieht.</p>
+      </div>
+
+      <div class="footer-contact">
+        <p>Bahnhofstrasse 42, 8001 Zürich</p>
+        <p><a href="tel:+41441234567">+41 44 123 45 67</a></p>
+        <p><a href="mailto:hallo@studio-barbiere.ch">hallo@studio-barbiere.ch</a></p>
+      </div>
+
+      <!-- Social-Media-Icons (Inline-SVG, keine externen Icon-Fonts) -->
+      <div class="footer-social" aria-label="Social Media">
+        <a href="#" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none"
+               stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <rect x="3" y="3" width="18" height="18" rx="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.3" cy="6.7" r="0.8" fill="currentColor" stroke="none"/>
+          </svg>
+        </a>
+        <a href="#" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+          </svg>
+        </a>
+        <a href="#" aria-label="X">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none"
+               stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M5 4l14 16M19 4L5 20"/>
+          </svg>
+        </a>
+      </div>
+
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© <span class="js-year">2026</span> Studio Barbiere. Alle Rechte vorbehalten.</p>
+      <p class="footer-legal">
+        <!-- Platzhalter-Links – pro Kunde durch echte Seiten ersetzen -->
+        <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
